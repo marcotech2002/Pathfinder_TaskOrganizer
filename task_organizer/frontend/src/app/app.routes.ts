@@ -1,25 +1,43 @@
+import { RegistrationComponent } from './components/authentication/registration/registration.component';
 import { Routes } from '@angular/router';
 import { CategoriesComponent } from './components/categories/categories.component';
 import { TasksComponent } from './components/tasks/tasks.component';
 import { TaskFormComponent } from './components/tasks/task-form/task-form.component';
 import { TaskMainComponent } from './components/tasks/task-main/task-main.component';
+import { AuthenticationComponent } from './components/authentication/authentication.component';
+import { LoginComponent } from './components/authentication/login/login.component';
+import { MainComponent } from './components/main/main.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/tasks', pathMatch: 'full' },
+  { path: '', redirectTo: '/authentication', pathMatch: 'full' },
   {
-    path: 'tasks',
-    component: TasksComponent,
-    // canActivate: [authGuard],
+    path: 'main',
+    component: MainComponent,
     children: [
-      { path: '', component: TaskMainComponent },
-      { path: 'form', component: TaskFormComponent },
-      { path: 'form/:id', component: TaskFormComponent },
+      { path: '', redirectTo: 'tasks', pathMatch: 'full' },
+      {
+        path: 'tasks',
+        component: TasksComponent,
+        children: [
+          { path: '', component: TaskMainComponent },
+          { path: 'form', component: TaskFormComponent },
+          { path: 'form/:id', component: TaskFormComponent },
+        ],
+      },
+      {
+        path: 'categories',
+        component: CategoriesComponent,
+      }
     ],
+    // canActivate: []
   },
   {
-    path: 'categories',
-    component: CategoriesComponent,
-    // canActivate: [authGuard],
-    children: [],
-  }
+    path: 'authentication',
+    component: AuthenticationComponent,
+    children: [
+      { path: '', redirectTo: 'login', pathMatch: 'full' },
+      { path: 'login', component: LoginComponent },
+      { path: 'registration', component: RegistrationComponent },
+    ],
+  },
 ];

@@ -1,0 +1,21 @@
+<div class="to-auth-container">
+  <div class="to-auth-container-welcome">
+    <h2>Task Organizer</h2>
+
+    <div class="to-auth-container-welcome-slogan">
+      <div class="to-auth-container-welcome-slogan-slot">
+        @if (showSlogan) {
+          <h1 class="to-auth-container-welcome-slogan-slot-title">
+            {{ phrases[phraseIndex] }}
+          </h1>
+        }
+      </div>
+      <p class="to-auth-container-welcome-slogan-slot-description">Organize tasks, deadlines, and categories all in one place.</p>
+    </div>
+
+    <p>Your personal space for organization</p>
+  </div>
+  <div class="to-auth-container-form">
+    <router-outlet></router-outlet>
+  </div>
+</div>

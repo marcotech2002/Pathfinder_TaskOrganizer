@@ -1,13 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MenubarComponent } from './components/menubar/menubar.component';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    RouterOutlet,
-    MenubarComponent
-],
+  imports: [RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

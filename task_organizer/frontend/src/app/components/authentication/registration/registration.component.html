@@ -1,0 +1,94 @@
+<div>
+  <h2 class="to-registration-welcome">NEW HERE?</h2>
+  <h1 class="to-registration-title">Create your account</h1>
+  <p class="to-subtext">Fill in the details to get started.</p>
+  <form [formGroup]="form" (ngSubmit)="register()" class="to-registration-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Full name</mat-label>
+      <input matInput formControlName="name" placeholder="Anakin Skywalker" />
+
+      @if (form.controls.name.hasError("required")) {
+        <mat-error>Name is required.</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>E-mail</mat-label>
+      <input
+        matInput
+        formControlName="email"
+        placeholder="youremail@example.com"
+      />
+
+      @if (form.controls.email.hasError("email")) {
+        <mat-error>Invalid email.</mat-error>
+      }
+
+      @if (form.controls.email.hasError("required")) {
+        <mat-error>E-mail is required.</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        formControlName="password"
+        [type]="hide[0]() ? 'password' : 'text'"
+      />
+      <button
+        mat-button
+        matSuffix
+        (click)="showPassword($event, 0)"
+        [attr.aria-label]="'Hide password'"
+        [attr.aria-pressed]="hide[0]()"
+      >
+        <mat-icon style="margin: 0">{{
+          hide[0]() ? "visibility_off" : "visibility"
+        }}</mat-icon>
+      </button>
+
+      @if (form.controls.password.hasError("required")) {
+        <mat-error>Password is required.</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Confirm password</mat-label>
+      <input
+        matInput
+        formControlName="confirmPassword"
+        [type]="hide[1]() ? 'password' : 'text'"
+        [errorStateMatcher]="confirmPasswordMatcher"
+      />
+      <button
+        mat-button
+        matSuffix
+        (click)="showPassword($event, 1)"
+        [attr.aria-label]="'Hide password'"
+        [attr.aria-pressed]="hide[1]()"
+        type="button"
+      >
+        <mat-icon style="margin: 0">{{
+          hide[1]() ? "visibility_off" : "visibility"
+        }}</mat-icon>
+      </button>
+
+      @if (form.controls.confirmPassword.hasError("required")) {
+        <mat-error>Confirm password is required.</mat-error>
+      }
+
+      @if (
+        form.hasError("passwordMismatch") &&
+        form.controls.confirmPassword.touched
+      ) {
+        <mat-error>The passwords do not match.</mat-error>
+      }
+    </mat-form-field>
+
+    <button class="to-registration-button" mat-flat-button type="submit">
+      Create account
+    </button>
+  </form>
+  <p class="to-registration-login-link">
+    Already have an account?
+    <a routerLink="/authentication/login">Sign in</a>
+  </p>
+</div>

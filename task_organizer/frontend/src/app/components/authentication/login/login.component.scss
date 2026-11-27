@@ -1,0 +1,29 @@
+.to-login-welcome {
+  color: var(--mat-sys-primary);
+  font-weight: normal;
+  margin: 0;
+}
+
+.to-login-title {
+  margin: 10px 0;
+}
+
+.to-subtext {
+  margin-bottom: 2rem;
+}
+
+.to-login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.to-login-button {
+  width: 100%;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.to-login-registration-link {
+  align-self: center;
+  margin: 0;
+}

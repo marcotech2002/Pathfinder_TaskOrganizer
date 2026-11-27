@@ -1,0 +1,58 @@
+<div>
+  <h2 class="to-login-welcome">WELCOME!</h2>
+  <h1 class="to-login-title">Access your account</h1>
+  <p class="to-subtext">Access your tasks and pick up where you left off.</p>
+  <form [formGroup]="form" (ngSubmit)="login()" class="to-login-form">
+    <mat-form-field appearance="outline">
+      <mat-label>E-mail</mat-label>
+      <input
+        matInput
+        formControlName="email"
+        placeholder="youremail@example.com"
+      />
+
+      @if (form.controls.email.hasError("email")) {
+        <mat-error>Invalid email.</mat-error>
+      }
+
+      @if (form.controls.email.hasError("required")) {
+        <mat-error>E-mail is required.</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        formControlName="password"
+        [type]="hide() ? 'password' : 'text'"
+      />
+      <button
+        mat-button
+        matSuffix
+        (click)="showPassword($event)"
+        [attr.aria-label]="'Hide password'"
+        [attr.aria-pressed]="hide()"
+        type="button"
+      >
+        <mat-icon style="margin: 0">{{
+          hide() ? "visibility_off" : "visibility"
+        }}</mat-icon>
+      </button>
+
+      @if (form.controls.password.hasError("required")) {
+        <mat-error>Password is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <a align="end" routerLink="/authentication/registration"
+      >Forgot password?</a
+    >
+    <button class="to-login-button" mat-flat-button type="submit">
+      Log in
+    </button>
+    <p class="to-login-registration-link">
+      Don`t have an account?
+      <a routerLink="/authentication/registration">Create one</a>
+    </p>
+  </form>
+</div>

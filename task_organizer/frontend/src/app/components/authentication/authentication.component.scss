@@ -1,0 +1,100 @@
+.to-auth-container {
+  display: grid;
+  grid-template-areas: "welcome form";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  min-height: 100vh;
+
+  .to-auth-container-welcome {
+    grid-area: welcome;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem 3rem;
+    background-color: #315caa;
+    color: white;
+  }
+
+  .to-auth-container-form {
+    grid-area: form;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .to-auth-container-welcome-slogan {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .to-auth-container-welcome-slogan-slot {
+    height: 96px;
+    flex: 0 0 96px;
+  }
+
+  @keyframes slideLeftAnimation {
+    from {
+      transform: translateX(-200px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeOutAnimation {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  .to-auth-container-welcome-slogan-slot-title {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.2;
+    animation:
+      slideLeftAnimation 2s ease 0s 1 both,
+      fadeOutAnimation 2s ease 5s 1 forwards;
+  }
+
+  .to-auth-container-welcome-slogan-slot-description {
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .to-auth-container {
+    grid-template-areas: "form";
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+
+    .to-auth-container-welcome {
+      display: none;
+    }
+
+    .to-auth-container-form {
+      grid-area: form;
+      width: 100%;
+      padding: 3rem 2rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .to-auth-container {
+    .to-auth-container-form {
+      padding: 2rem 1.25rem;
+    }
+  }
+}
+
+@media (max-width: 1330px) {
+  .to-auth-container-welcome-slogan-slot-description {
+    margin-top: 2rem;
+  }
+}
