@@ -5,7 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { SnackBarService } from '../../../services/common/snack-bar.service';
 
 @Component({
@@ -36,6 +36,7 @@ export class LoginComponent {
 
   constructor(
     private authService: AuthService,
+    private router: Router,
     private snackBarService: SnackBarService
   ) { }
 
@@ -54,11 +55,11 @@ export class LoginComponent {
       username: this.form.controls.email.value,
       password: this.form.controls.password.value
     }).subscribe({
-      next: (res) => {
-        console.log(res)
+      next: () => {
+        this.router.navigate(['/']);
       },
       error: () => {
-        const message = 'Error authenticating';
+        const message = 'Invalid username or password.';
         this.snackBarService.openSnackBar(message);
       }
     })

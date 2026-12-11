@@ -7,9 +7,10 @@ import { TaskMainComponent } from './components/tasks/task-main/task-main.compon
 import { AuthenticationComponent } from './components/authentication/authentication.component';
 import { LoginComponent } from './components/authentication/login/login.component';
 import { MainComponent } from './components/main/main.component';
+import { authGuard } from './guards/auth/auth.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/authentication', pathMatch: 'full' },
+  { path: '', redirectTo: '/main', pathMatch: 'full' },
   {
     path: 'main',
     component: MainComponent,
@@ -29,7 +30,7 @@ export const routes: Routes = [
         component: CategoriesComponent,
       }
     ],
-    // canActivate: []
+    canActivateChild: [authGuard]
   },
   {
     path: 'authentication',

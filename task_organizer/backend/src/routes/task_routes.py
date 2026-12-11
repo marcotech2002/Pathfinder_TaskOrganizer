@@ -9,17 +9,19 @@ from src.models.task import Task
 from src.schemas.task_schemas import (
     TaskCreateRequest, TaskResponse, TaskUpdateRequest
 )
+from flask_jwt_extended import get_jwt_identity
+from flask_jwt_extended import jwt_required
 
 task_bp = Blueprint("task_bp", __name__, url_prefix='/api/tasks')
 
 
 @task_bp.route("/", methods=['GET'])
+@jwt_required()
 def get_tasks():
     try:
-        # Test
-        user_id = 1
+        current_user = int(get_jwt_identity())
 
-        stmt = select(Task).filter_by(user_id=user_id)
+        stmt = select(Task).filter_by(user_id=current_user)
         tasks = db_session.scalars(stmt).all()
 
         result = [
@@ -45,12 +47,12 @@ def get_tasks():
 
 
 @task_bp.route("/<int:task_id>", methods=['GET'])
+@jwt_required()
 def get_task_by_id(task_id):
     try:
-        # Test
-        user_id = 1
+        current_user = int(get_jwt_identity())
 
-        stmt = select(Task).filter_by(id=task_id, user_id=user_id)
+        stmt = select(Task).filter_by(id=task_id, user_id=current_user)
         task = db_session.scalars(stmt).first()
 
         if not task:
@@ -78,16 +80,16 @@ def get_task_by_id(task_id):
 
 
 @task_bp.route("/", methods=['POST'])
+@jwt_required()
 def create_task():
     try:
-        # Test
-        user_id = 1
+        current_user = int(get_jwt_identity())
 
         payload = request.get_json() or {}
         task_dto = TaskCreateRequest.model_validate(payload)
         task_model = Task(**task_dto.model_dump())
 
-        task_model.user_id = user_id
+        task_model.user_id = current_user
 
         db_session.add(task_model)
         db_session.commit()
@@ -118,12 +120,12 @@ def create_task():
 
 
 @task_bp.route("/<int:task_id>", methods=['PATCH'])
+@jwt_required()
 def update_task(task_id):
     try:
-        # Test
-        user_id = 1
+        current_user = int(get_jwt_identity())
 
-        stmt = select(Task).filter_by(id=task_id, user_id=user_id)
+        stmt = select(Task).filter_by(id=task_id, user_id=current_user)
         task_model = db_session.scalars(stmt).first()
 
         if not task_model:
@@ -170,12 +172,12 @@ def update_task(task_id):
 
 
 @task_bp.route("/<int:task_id>", methods=['DELETE'])
+@jwt_required()
 def delete_task(task_id):
     try:
-        # Test
-        user_id = 1
+        current_user = int(get_jwt_identity())
 
-        stmt = select(Task).filter_by(id=task_id, user_id=user_id)
+        stmt = select(Task).filter_by(id=task_id, user_id=current_user)
         task = db_session.scalars(stmt).first()
 
         if not task:

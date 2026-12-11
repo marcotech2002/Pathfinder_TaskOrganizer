@@ -1,7 +1,8 @@
-from flask import Flask
+from flask import Flask, app
 from sqlalchemy import create_engine
 from sqlalchemy.orm import scoped_session, sessionmaker
 from .models.core import BaseModel
+from flask_jwt_extended import JWTManager
 
 
 db_session = None
@@ -19,6 +20,8 @@ def create_app():
             if "sqlite" in database_uri else {}
         ),
     )
+
+    jwt = JWTManager(app)
 
     global db_session
     db_session = scoped_session(sessionmaker(

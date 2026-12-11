@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify
+from flask_jwt_extended import get_jwt_identity, jwt_required
 from pydantic import ValidationError
 from sqlalchemy import select, func
 from sqlalchemy.exc import SQLAlchemyError
@@ -14,16 +15,16 @@ category_bp = Blueprint('category_bp', __name__, url_prefix='/api/categories')
 
 
 @category_bp.route('/', methods=['GET'])
+@jwt_required()
 def get_categories():
     try:
-        # Test
-        user_id = 1
+        current_user = int(get_jwt_identity())
 
         stmt = (
             select(Category, func.count(Task.id).label("tasks_count"))
             .outerjoin(Task, Task.category_id == Category.id)
             .group_by(Category.id)
-            .filter(Category.user_id == user_id)
+            .filter(Category.user_id == current_user)
         )
 
         results = db_session.execute(stmt).all()
@@ -59,14 +60,18 @@ def get_categories():
 
 
 @category_bp.route('/<int:category_id>', methods=['GET'])
+@jwt_required()
 def get_category_by_id(category_id):
     try:
+        current_user = int(get_jwt_identity())
+
         stmt = (
             select(Category, func.count(Task.id).label("tasks_count"))
             .outerjoin(Task, Task.category_id == Category.id)
             .group_by(Category.id)
-            # Test user_id is hardcoded to 1 for now
-            .filter(Category.id == category_id, Category.user_id == 1)
+            .filter(
+                Category.id == category_id, Category.user_id == current_user
+            )
         )
 
         result = db_session.execute(stmt).first()
@@ -102,15 +107,16 @@ def get_category_by_id(category_id):
 
 
 @category_bp.route('/', methods=['POST'])
+@jwt_required()
 def create_category():
     try:
-        user_id = 1  # Test user_id is hardcoded to 1 for now
+        current_user = int(get_jwt_identity())
 
         payload = request.get_json() or {}
         category_dto = CategoryCreateRequest.model_validate(payload)
         category_model = Category(**category_dto.model_dump())
 
-        category_model.user_id = user_id
+        category_model.user_id = current_user
 
         db_session.add(category_model)
         db_session.commit()
@@ -149,12 +155,13 @@ def create_category():
 
 
 @category_bp.route('/<int:category_id>', methods=['PATCH'])
+@jwt_required()
 def update_category(category_id):
     try:
-        user_id = 1  # Test user_id is hardcoded to 1 for now
+        current_user = int(get_jwt_identity())
 
         category_model = db_session.scalars(
-            select(Category).filter_by(id=category_id, user_id=user_id)
+            select(Category).filter_by(id=category_id, user_id=current_user)
         ).first()
 
         if not category_model:
@@ -206,10 +213,13 @@ def update_category(category_id):
 
 
 @category_bp.route('/<int:category_id>', methods=['DELETE'])
+@jwt_required()
 def delete_category(category_id):
     try:
+        current_user = int(get_jwt_identity())
+
         category = db_session.scalars(
-            select(Category).filter_by(id=category_id, user_id=1)
+            select(Category).filter_by(id=category_id, user_id=current_user)
         ).first()
 
         if not category:

@@ -18,6 +18,9 @@
     <button matTooltip="{{isDark ? 'light mode' : 'dark mode'}}" mat-icon-button (click)="toggleTheme()">
       <mat-icon>{{isDark ? 'light_mode' : 'nightlight'}}</mat-icon>
     </button>
+    <button matTooltip="Logout" mat-icon-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
   </div>
 </mat-toolbar>
 

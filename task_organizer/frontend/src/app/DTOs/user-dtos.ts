@@ -3,6 +3,10 @@ export interface LoginRequestDTO {
   password: string
 }
 
+export interface LoginResponseDTO {
+  access_token: string
+}
+
 export interface UserCreateRequestDTO {
   name: string
   username: string

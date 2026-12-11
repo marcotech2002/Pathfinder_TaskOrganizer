@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from src import db_session
 from src.models.user import User
 from src.schemas.user_schemas import LoginRequest, UserCreateRequest
+from flask_jwt_extended import create_access_token
 
 
 user_bp = Blueprint("user_bp", __name__)
@@ -24,7 +25,9 @@ def login():
         ):
             return jsonify({"error": "Invalid username or password."}), 401
 
-        return jsonify({'message': "Login successful!"}), 200
+        access_token = create_access_token(identity=str(user_model.id))
+
+        return jsonify({'access_token': access_token}), 200
 
     except SQLAlchemyError as e:
         db_session.rollback()
