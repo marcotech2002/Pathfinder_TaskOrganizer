@@ -1,8 +1,9 @@
-from flask import Flask, app
-from sqlalchemy import create_engine
+from flask import Flask
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import scoped_session, sessionmaker
 from .models.core import BaseModel
 from flask_jwt_extended import JWTManager
+from .models.token_blocklist import TokenBlocklist
 
 
 db_session = None
@@ -21,12 +22,23 @@ def create_app():
         ),
     )
 
-    jwt = JWTManager(app)
-
     global db_session
     db_session = scoped_session(sessionmaker(
         autocommit=False, autoflush=False))
     db_session.configure(bind=engine)
+
+    jwt = JWTManager(app)
+
+    @jwt.token_in_blocklist_loader
+    def check_if_token_revoked(jwt_header, jwt_payload):
+        jti = jwt_payload["jti"]
+
+        assert db_session is not None
+        token = db_session.scalar(
+            select(TokenBlocklist).filter_by(jti=jti)
+        )
+
+        return token is not None
 
     @app.teardown_appcontext
     def shutdown_session(exception=None):
