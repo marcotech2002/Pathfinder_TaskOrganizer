@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class LoginRequest(BaseModel):
@@ -8,6 +8,8 @@ class LoginRequest(BaseModel):
     username: str
     password: str
 
+    model_config = ConfigDict(extra="forbid")
+
 
 class UserCreateRequest(BaseModel):
     """
@@ -16,6 +18,8 @@ class UserCreateRequest(BaseModel):
     name: str
     username: str
     password: str
+
+    model_config = ConfigDict(extra="forbid")
 
 
 class UserResponse(BaseModel):

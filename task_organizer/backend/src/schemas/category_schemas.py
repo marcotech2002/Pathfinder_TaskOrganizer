@@ -7,10 +7,14 @@ class CategoryCreateRequest(BaseModel):
     name: str
     color: str
 
+    model_config = ConfigDict(extra="forbid")
+
 
 class CategoryUpdateRequest(BaseModel):
     name: Optional[str] = None
     color: Optional[str] = None
+
+    model_config = ConfigDict(extra="forbid")
 
 
 class CategoryResponse(BaseModel):

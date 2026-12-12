@@ -15,6 +15,8 @@ class TaskCreateRequest(BaseModel):
     due_date: Optional[datetime] = None
     category_id: Optional[int] = None
 
+    model_config = ConfigDict(extra="forbid")
+
 
 class TaskUpdateRequest(BaseModel):
     """
@@ -26,6 +28,8 @@ class TaskUpdateRequest(BaseModel):
     due_date: Optional[datetime] = None
     completion_date: Optional[datetime] = None
     category_id: Optional[int] = None
+
+    model_config = ConfigDict(extra="forbid")
 
 
 class TaskResponse(BaseModel):

@@ -87,7 +87,8 @@ def get_category_by_id(category_id):
             "tasks_count": result[1]
         }
 
-        response = CategoryResponse.model_validate(category_data)
+        category_response = CategoryResponse.model_validate(category_data)
+        response = category_response.model_dump(mode="json")
 
         return jsonify(response), 200
 
@@ -171,6 +172,11 @@ def update_category(category_id):
         category_dto = CategoryUpdateRequest.model_validate(payload)
 
         update_data = category_dto.model_dump(exclude_unset=True)
+
+        if not update_data:
+            return jsonify({
+                "error": "No fields provided for update."
+            }), 400
 
         for key, value in update_data.items():
             setattr(category_model, key, value)

@@ -141,6 +141,11 @@ def update_task(task_id):
 
         update_data = task_dto.model_dump(exclude_unset=True)
 
+        if not update_data:
+            return jsonify({
+                "error": "No fields provided for update."
+            }), 400
+
         for key, value in update_data.items():
             setattr(task_model, key, value)
 
